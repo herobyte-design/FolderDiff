@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>FolderDiff — Check a backup</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i>↔</i> FolderDiff</strong><span>● &nbsp; Local only</span></header>
+<main>
+<section class="hero">
+<div><h1>Did everything copy?</h1>
+<p>Compare two folders by file content. Nothing gets uploaded, moved or deleted.</p></div>
+<button id="demo">Try example ↗</button>
+</section>
+<div class="folders">
+<button class="pick" id="a"><small>01 &nbsp; SOURCE</small><b>Choose original folder</b><span>Select folder +</span></button>
+<button id="swap" title="Swap folders" aria-label="Swap folders">⇄</button>
+<button class="pick" id="b"><small>02 &nbsp; DESTINATION</small><b>Choose backup folder</b><span>Select folder +</span></button>
+</div>
+<input id="picker" type="file" webkitdirectory multiple hidden>
+<div class="bar"><label><input id="moves" type="checkbox" checked> Look for moved or renamed files</label>
+<button class="primary" id="start" disabled>Compare folders →</button></div>
+<progress id="progress" hidden></progress>
+<p id="status" role="status">Select two folders containing files. Your browser may say “Upload” when granting local read access.</p>
+<section id="results" hidden>
+<div class="bar"><h2 id="summary"></h2><button id="export">↓ Export CSV</button></div>
+<div id="tabs"></div>
+<div class="bar"><input id="query" type="search" placeholder="Search either path…" aria-label="Search paths"><span id="count"></span></div>
+<div class="table"><table><thead><tr><th>Status</th><th>Source path</th><th>Destination path</th><th>Source size</th><th>Backup size</th></tr></thead>
+<tbody id="body"></tbody></table></div>
+<div class="bar"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+</section>
+<details><summary>What does the comparison check?</summary>
+<p>Paths are case-sensitive. Files at the same relative path are checked for size, then compared byte by byte in small chunks. A moved file is reported only if its size is unique among unmatched files on both sides and the contents match. Ambiguous copies remain missing and extra.</p>
+<p>Only files returned by your browser are included. Empty folders, permissions, timestamps and links are outside this check. Re-select both folders after changing files. An unreadable row means the comparison could not finish for that pair.</p></details>
+</main>
+<script src="compare.js"></script><script src="app.js"></script>
+</html>
